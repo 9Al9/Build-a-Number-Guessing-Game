@@ -53,13 +53,13 @@ do
     echo -e "\nIt's higher than that, guess again:\n"
   else
    echo -e "\nYou guessed it in $NUMBER_OF_GUESSES tries. The secret number was $SECRET_NUMBER. Nice job!\n"
-   BEST_GAME=$($PSQL"SELECT best_game FROM users WHERE username='$USERNAME';") #Connects Username to Best_game in order to match the player's name
-   if [[ "$NUMBER_OF_GUESSES" -lt "$BEST_GAME" ]]
-   then
-     UPDATE_NUMBER_OF_GUESSES=$($PSQL"UPDATE users SET best_game=$NUMBER_OF_GUESSES WHERE username='$USERNAME';") #Update the database as soon as the player wins a game with fewest guesses.
-   fi
    break
   fi
 done
 
+BEST_GAME=$($PSQL"SELECT best_game FROM users WHERE username='$USERNAME';") #Connects Username to Best_game in order to match the player's name
+if [[ "$NUMBER_OF_GUESSES" -lt "$BEST_GAME" ]]
+then
+ UPDATE_NUMBER_OF_GUESSES=$($PSQL"UPDATE users SET best_game=$NUMBER_OF_GUESSES WHERE username='$USERNAME';") #Update the database as soon as the player wins a game with fewest guesses.
+fi
 
