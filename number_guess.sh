@@ -36,15 +36,12 @@ fi
 echo -e "\nGuess the secret number between 1 and 1000:\n"
 
 #Logic to check if the number guessed is lower or higher
-
 NUMBER_OF_GUESSES=0 
 
 while [[ $RANDOM_NUMBER != $SECRET_NUMBER ]]
 do
   ((NUMBER_OF_GUESSES++))
-
   read SECRET_NUMBER
- 
   if ! [[  "$SECRET_NUMBER" =~ ^[0-9]+$ ]]
   then
    echo -e "\nThat is not an integer, guess again:\n"
