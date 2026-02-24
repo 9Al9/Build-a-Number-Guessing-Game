@@ -57,6 +57,9 @@ do
   fi
 done
 
+
+#Below if statement that will change the best_game by updating it with the fewest number of guesses
+
 BEST_GAME=$($PSQL"SELECT best_game FROM users WHERE username='$USERNAME';") #Connects Username to Best_game in order to match the player's name
 if [[ "$NUMBER_OF_GUESSES" -lt "$BEST_GAME" ]]
 then
